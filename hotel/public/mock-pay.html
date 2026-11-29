@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo payment | Darul Aman Garden Hotel</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css"></head>
+<body><main class="container section" style="max-width:480px">
+<div class="msg err" style="margin:0 0 16px;text-align:center"><strong>DEMO PAYMENT PAGE</strong>: no real money is charged.</div>
+<div class="panel summary"><h3>Secure payment (demo)</h3><dl id="sum"></dl><div class="total"><span>Amount</span><span id="amt">…</span></div>
+<button class="btn" id="pay" style="width:100%;margin-top:18px" disabled>Complete payment</button>
+<p style="text-align:center;margin:12px 0 0"><a href="/book.html" id="cancel">Cancel</a></p><div id="m" role="alert"></div></div></main>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+  const row=(k,v)=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;$('sum').append(a,b)};
+  fetch('/api/bookings/'+encodeURIComponent(q.get('ref')||'')+'?t='+encodeURIComponent(q.get('t')||'')).then(r=>r.json()).then(d=>{
+    if(!d.ok){$('m').innerHTML='<div class="msg err"></div>';$('m').firstChild.textContent=d.error;return}
+    const b=d.booking;row('Reference',b.ref);row('Room',b.room);row('Stay',`${b.checkIn} → ${b.checkOut}`);$('amt').textContent='RM '+b.total;$('pay').disabled=false;
+  });
+  $('pay').onclick=async()=>{$('pay').disabled=true;$('pay').textContent='Processing…';
+    const d=await (await fetch('/api/mock/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ref:q.get('ref'),t:q.get('t')})})).json();
+    if(d.ok)location.href=d.next;else{$('pay').disabled=false;$('pay').textContent='Complete payment';$('m').innerHTML='<div class="msg err"></div>';$('m').firstChild.textContent=d.error}};
+})();
+</script></body></html>

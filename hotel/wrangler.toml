@@ -4,6 +4,8 @@ pages_build_output_dir = "./public"
 
 # Run `npm run db:create` and paste the printed database_id below.
 [vars]
+# "mock" = demo payment page (no real money). Use "billplz" for the real gateway.
+PAYMENT_PROVIDER = "mock"
 # Sandbox while developing; switch to https://www.billplz.com/api for production
 BILLPLZ_BASE_URL = "https://www.billplz-sandbox.com/api"
 # Sender must be a verified sender/domain in Brevo

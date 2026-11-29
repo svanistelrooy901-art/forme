@@ -62,6 +62,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ ok: true, booking, paymentUrl: null }, 201);
   }
 
+  if (env.PAYMENT_PROVIDER === 'mock') {
+    // Demo gateway: no real money. Guest completes payment on /mock-pay.html
+    const mockId = 'MOCK-' + ref;
+    const url = `${origin}/mock-pay.html?ref=${ref}&t=${token}`;
+    await env.DB.prepare('UPDATE bookings SET billplz_id = ?, billplz_url = ? WHERE ref = ?').bind(mockId, url, ref).run();
+    return json({ ok: true, booking, paymentUrl: url }, 201);
+  }
+
   try {
     const bill = await createBill(env, {
       ref, email, phone, name, totalMyr: room.total,

@@ -22,6 +22,7 @@ Or connect the GitHub repo in the Cloudflare dashboard (root directory `hotel`, 
 ## Payments (Billplz) and email (Brevo)
 Flow: guest submits details -> booking saved as `pending` (room held 30 min) -> Billplz bill created -> guest pays ->
 Billplz callback/redirect (X-Signature verified, bill re-checked via API, amount verified) -> booking `confirmed` -> Brevo emails guest + front desk.
+`PAYMENT_PROVIDER` in `wrangler.toml` is `"mock"` by default: after booking the guest lands on a demo page (`mock-pay.html`) with a "Complete payment" button (no real money; `/api/mock/pay` is disabled unless it is `"mock"`). Set it to `"billplz"` for the real gateway.
 Set `payment_required` to `0` in the `settings` table for pay-at-hotel mode (emails only, staff confirm).
 
 Secrets (never commit): `BILLPLZ_API_KEY`, `BILLPLZ_COLLECTION_ID`, `BILLPLZ_X_SIGNATURE_KEY`, `BREVO_API_KEY`.
