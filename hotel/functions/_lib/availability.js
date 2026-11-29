@@ -15,9 +15,10 @@ export async function getAvailability(db, stay) {
       .prepare(
         `SELECT room_type_id, check_in, check_out FROM bookings
          WHERE status IN (${ACTIVE_STATUSES.map(() => '?').join(',')})
+           AND NOT (status = 'pending' AND payment_status = 'unpaid' AND hold_expires_at IS NOT NULL AND hold_expires_at < ?)
            AND check_in < ? AND check_out > ?`
       )
-      .bind(...ACTIVE_STATUSES, checkOut, checkIn)
+      .bind(...ACTIVE_STATUSES, new Date().toISOString(), checkOut, checkIn)
       .all(),
     db
       .prepare('SELECT room_type_id, date_from, date_to, quantity FROM room_blocks WHERE date_from < ? AND date_to > ?')

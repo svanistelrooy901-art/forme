@@ -19,6 +19,17 @@ Hotel website + booking system on **Cloudflare Pages + Pages Functions + D1**. N
     npm run deploy
 Or connect the GitHub repo in the Cloudflare dashboard (root directory `hotel`, output `public`) and add the D1 binding `DB` in Pages settings.
 
+## Payments (Billplz) and email (Brevo)
+Flow: guest submits details -> booking saved as `pending` (room held 30 min) -> Billplz bill created -> guest pays ->
+Billplz callback/redirect (X-Signature verified, bill re-checked via API, amount verified) -> booking `confirmed` -> Brevo emails guest + front desk.
+Set `payment_required` to `0` in the `settings` table for pay-at-hotel mode (emails only, staff confirm).
+
+Secrets (never commit): `BILLPLZ_API_KEY`, `BILLPLZ_COLLECTION_ID`, `BILLPLZ_X_SIGNATURE_KEY`, `BREVO_API_KEY`.
+- Local: copy `.dev.vars.example` to `.dev.vars`. Production: `npx wrangler pages secret put NAME --project-name darul-aman-garden-hotel`.
+- Sandbox: `BILLPLZ_BASE_URL=https://www.billplz-sandbox.com/api` (default in `wrangler.toml`). Production: `https://www.billplz.com/api` + live keys.
+- Billplz must reach `/api/billplz/callback`, so test the callback on a deployed preview URL; the browser redirect (`/api/billplz/return`) also confirms payment, so localhost works for the redirect flow.
+- Brevo: `MAIL_FROM_EMAIL` must be a verified sender/domain in Brevo. Set `HOTEL_NOTIFY_EMAIL` for staff copies.
+
 ## Before going live
 - `room_types.total_rooms` are placeholders: set the real inventory.
 - Replace `https://darulamangardenhotel.com` (canonical/OG/sitemap/robots/JSON-LD) with the real domain.

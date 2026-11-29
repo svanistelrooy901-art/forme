@@ -3,6 +3,14 @@ compatibility_date = "2025-01-01"
 pages_build_output_dir = "./public"
 
 # Run `npm run db:create` and paste the printed database_id below.
+[vars]
+# Sandbox while developing; switch to https://www.billplz.com/api for production
+BILLPLZ_BASE_URL = "https://www.billplz-sandbox.com/api"
+# Sender must be a verified sender/domain in Brevo
+MAIL_FROM_EMAIL = "reservations@darulamangardenhotel.com"
+MAIL_FROM_NAME = "Darul Aman Garden Hotel"
+HOTEL_NOTIFY_EMAIL = ""   # front-desk address that receives a copy of every booking
+
 [[d1_databases]]
 binding = "DB"
 database_name = "darul-aman-hotel"

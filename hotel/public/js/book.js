@@ -72,6 +72,7 @@
       });
       const d = await res.json();
       if (!d.ok) { btn.disabled = false; return show($('guest-msg'), d.error, 'err'); }
+      if (d.paymentUrl) { location.href = d.paymentUrl; return; }
       const b = d.booking;
       $('d-name').textContent = b.name; $('d-ref').textContent = b.ref;
       const text = `Hi, I just booked on your website. Ref ${b.ref}: ${b.room}, ${b.checkIn} to ${b.checkOut} (${b.nights} night${b.nights > 1 ? 's' : ''}), total RM${b.total}.`;

@@ -47,12 +47,12 @@
           <div class="form-grid">
             <div><label for="nm">Full name</label><input id="nm" autocomplete="name" required maxlength="100"></div>
             <div><label for="ph">Phone / WhatsApp</label><input id="ph" type="tel" autocomplete="tel" placeholder="e.g. 012-3456789" required></div>
-            <div class="full"><label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email" maxlength="120"></div>
+            <div class="full"><label for="em">Email (booking confirmation is sent here)</label><input id="em" type="email" autocomplete="email" maxlength="120" required></div>
             <div class="full"><label for="nt">Special requests (optional)</label><textarea id="nt" rows="3" maxlength="500"></textarea></div>
             <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
-          <p style="color:var(--muted);font-size:.88rem">No payment is taken online. Our front desk will confirm your booking by phone or WhatsApp. Payment is made at the hotel.</p>
-          <button class="btn" type="submit" id="submit-btn">Confirm booking request</button>
+          <p style="color:var(--muted);font-size:.88rem">You will be redirected to Billplz to pay securely (FPX online banking / cards). Your room is held for 30 minutes while you pay, and a confirmation email is sent once payment succeeds.</p>
+          <button class="btn" type="submit" id="submit-btn">Continue to payment</button>
           <div id="guest-msg" role="alert"></div>
         </form>
       </section>
