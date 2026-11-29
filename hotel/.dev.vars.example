@@ -3,3 +3,7 @@ BILLPLZ_API_KEY=your-billplz-sandbox-secret-key
 BILLPLZ_COLLECTION_ID=your-sandbox-collection-id
 BILLPLZ_X_SIGNATURE_KEY=your-sandbox-x-signature-key
 BREVO_API_KEY=your-brevo-api-key
+# Admin login (single account)
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=choose-a-long-password
+SESSION_SECRET=any-long-random-string

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Darul Aman Garden Hotel</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css">
+<style>
+.bar{background:var(--plum);color:#fff}.bar .container{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font:600 .95rem Inter,sans-serif;cursor:pointer;color:var(--plum)}
+.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6ece2;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wrap{overflow-x:auto}.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:#eee}
+.b-confirmed,.b-paid,.b-checked_in{background:#e8f5ec;color:var(--ok)}.b-pending,.b-unpaid{background:#fff4de;color:#9a6200}.b-cancelled{background:#fdecea;color:var(--err)}.b-checked_out{background:#e9e9f5;color:#444}
+.sm{padding:5px 12px;font-size:.8rem;border-radius:8px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.row>div{min-width:140px}
+td input{padding:6px 8px;width:90px}.acts{display:flex;gap:6px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:1.7rem;color:var(--plum)}
+</style></head>
+<body>
+<div id="login" class="container section hidden" style="max-width:380px"><div class="panel"><h2 style="text-align:center">Staff login</h2>
+<form id="lf"><label for="u">Username</label><input id="u" autocomplete="username" required><label for="p" style="margin-top:12px">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<button class="btn" style="width:100%;margin-top:16px">Log in</button><div id="lm"></div></form></div></div>
+<div id="app" class="hidden"><div class="bar"><div class="container"><strong>Darul Aman · Admin</strong><span><a href="/" style="color:#d9b48a;margin-right:16px">View site</a><button class="btn gold sm" id="logout">Log out</button></span></div></div>
+<main class="container"><div class="tabs" id="tabs"></div><div id="msg"></div><div id="view"></div></main></div>
+<script src="/admin/admin.js"></script></body></html>

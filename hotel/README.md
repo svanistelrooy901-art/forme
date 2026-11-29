@@ -37,5 +37,10 @@ Secrets (never commit): `BILLPLZ_API_KEY`, `BILLPLZ_COLLECTION_ID`, `BILLPLZ_X_S
 - Add the street address to the JSON-LD in `public/index.html`.
 - Room photos: only one room photo exists in the brochure; landmark photos are low-res crops. Replace in `public/img/`.
 
-## Next: admin (planned)
-Dashboard behind Cloudflare Access: reservations (confirm/cancel), room inventory and rates (`room_types`), blocks (`room_blocks`), settings (`booking_open`, `max_nights`).
+## Admin (`/admin/`)
+Single staff account. Tabs: Reservations (confirm / mark paid / check-in / check-out / cancel, search, daily stats), Rooms & Rates, Block Rooms, Settings (booking open, payment required, max nights, hold minutes).
+Secrets: `ADMIN_USERNAME` (var, default `admin`), `ADMIN_PASSWORD`, `SESSION_SECRET`. Login is rate-limited (5 failures = 15 min lock) and uses an HttpOnly signed cookie (12 h).
+Cancelling a paid booking does not refund automatically.
+
+## Cloudflare resources
+D1 database `darul-aman-hotel` (id in `wrangler.toml`, APAC) has migrations 0001-0003 applied.

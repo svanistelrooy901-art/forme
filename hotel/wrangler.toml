@@ -2,7 +2,7 @@ name = "darul-aman-garden-hotel"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "./public"
 
-# Run `npm run db:create` and paste the printed database_id below.
+# D1 database created in Cloudflare (account svanistelrooy901@gmail.com).
 [vars]
 # "mock" = demo payment page (no real money). Use "billplz" for the real gateway.
 PAYMENT_PROVIDER = "mock"
@@ -16,5 +16,5 @@ HOTEL_NOTIFY_EMAIL = ""   # front-desk address that receives a copy of every boo
 [[d1_databases]]
 binding = "DB"
 database_name = "darul-aman-hotel"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "0ef5dfbd-8b5d-401f-ab9f-72a149f461f7"
 migrations_dir = "migrations"
