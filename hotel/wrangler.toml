@@ -1,0 +1,10 @@
+name = "darul-aman-garden-hotel"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "./public"
+
+# Run `npm run db:create` and paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "darul-aman-hotel"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
