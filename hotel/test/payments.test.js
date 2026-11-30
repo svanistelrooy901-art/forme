@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifySignature, toMsisdn, createBill } from '../functions/_lib/billplz.js';
-import { guestEmail, sendEmail } from '../functions/_lib/email.js';
+import { verifySignature, toMsisdn, createBill } from '../src/_lib/billplz.js';
+import { guestEmail, sendEmail } from '../src/_lib/email.js';
 
 const hmac = async (str, secret) => {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);

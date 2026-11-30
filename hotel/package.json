@@ -5,11 +5,11 @@
   "version": "0.1.0",
   "description": "Darul Aman Garden Hotel, Alor Setar: website + booking system on Cloudflare Pages, Functions and D1",
   "scripts": {
-    "dev": "wrangler pages dev",
+    "dev": "wrangler dev --port 8788",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
     "db:create": "wrangler d1 create darul-aman-hotel",
-    "deploy": "wrangler pages deploy",
+    "deploy": "wrangler deploy",
     "test": "node --test"
   },
   "devDependencies": {

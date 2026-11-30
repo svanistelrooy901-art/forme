@@ -15,7 +15,7 @@
     if(!d.ok){box.replaceChildren(el('h2','Booking not found'),el('p',d.error));return}
     const b=d.booking, out=[];
     if(b.paymentStatus==='paid'){out.push(el('h2','Payment received. Booking confirmed!'),el('p','A confirmation email is on its way.'))}
-    else if(b.expired||b.status==='cancelled'){out.push(el('h2','Booking expired'),el('p','This unpaid booking was released. Please make a new booking.'),Object.assign(el('a','Book again','btn'),{href:'/book.html'}))}
+    else if(b.expired||b.status==='cancelled'){out.push(el('h2','Booking expired'),el('p','This unpaid booking was released. Please make a new booking.'),Object.assign(el('a','Book again','btn'),{href:'/book'}))}
     else{out.push(el('h2','Waiting for payment'),el('p','We have not received your payment yet.'));
       if(b.paymentUrl)out.push(Object.assign(el('a','Pay now','btn'),{href:b.paymentUrl}));
       if(tries++<10)setTimeout(load,4000)}

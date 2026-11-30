@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateStay } from '../functions/_lib/util.js';
+import { validateStay } from '../src/_lib/util.js';
 
 test('valid stay lists each night', () => {
   const s = validateStay('2026-12-10', '2026-12-12', { today: '2026-12-01' });

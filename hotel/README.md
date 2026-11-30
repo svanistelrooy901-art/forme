@@ -1,23 +1,28 @@
 # Darul Aman Garden Hotel, Alor Setar
 
-Hotel website + booking system on **Cloudflare Pages + Pages Functions + D1**. No build step.
+Hotel website + booking system on **Cloudflare Workers + D1**. No build step.
 
-- `public/` static site (home, `book.html`, SEO: meta/OG, JSON-LD `Hotel`, sitemap, robots)
-- `functions/api/` `GET /api/rooms`, `GET /api/availability`, `POST /api/bookings`, `GET /api/bookings/:ref?phone=`
+- `public/` static site (home, `/book`, SEO: meta/OG, JSON-LD `Hotel`, sitemap, robots)
+- `src/` Worker: `worker.js` router, `api/` handlers, `_lib/` shared code
+- API: `GET /api/rooms`, `GET /api/availability`, `POST /api/bookings`, `GET /api/bookings/:ref?phone=`
 - `migrations/` D1 schema + seed (room types, rates from the 2026 brochure)
+
+## Architecture
+One **Cloudflare Worker** (`src/worker.js`) with Workers Static Assets (`public/`) and a D1 binding. The Worker handles `/api/*`; everything else is served as static files.
 
 ## Local dev
     npm install
+    cp .dev.vars.example .dev.vars   # then edit
     npm run db:migrate:local
-    npm run dev        # http://localhost:8788
+    npm run dev                      # http://localhost:8788
 
-## Deploy to Cloudflare
+## Deploy
     npx wrangler login
-    npm run db:create                # paste database_id into wrangler.toml
-    npm run db:migrate:remote
-    npx wrangler pages project create darul-aman-garden-hotel --production-branch main
-    npm run deploy
-Or connect the GitHub repo in the Cloudflare dashboard (root directory `hotel`, output `public`) and add the D1 binding `DB` in Pages settings.
+    npm run db:migrate:remote        # D1 `darul-aman-hotel` already has 0001-0003 applied
+    npx wrangler secret put ADMIN_PASSWORD
+    npx wrangler secret put SESSION_SECRET
+    npm run deploy                   # -> https://darul-aman-garden-hotel.<your-subdomain>.workers.dev
+Or in the dashboard: Workers & Pages -> Create -> Import a repository (root directory `hotel`, deploy command `npx wrangler deploy`), then add the secrets under Settings -> Variables and Secrets.
 
 ## Payments (Billplz) and email (Brevo)
 Flow: guest submits details -> booking saved as `pending` (room held 30 min) -> Billplz bill created -> guest pays ->
