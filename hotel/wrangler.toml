@@ -2,6 +2,9 @@ name = "hotel"
 compatibility_date = "2025-01-01"
 main = "src/worker.js"
 
+# Publish on https://hotel.<account-subdomain>.workers.dev
+workers_dev = true
+
 # Static site (./public) is served by Workers Static Assets; only /api/* runs the Worker first.
 [assets]
 directory = "./public"
