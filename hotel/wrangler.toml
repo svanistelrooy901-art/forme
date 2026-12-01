@@ -4,6 +4,8 @@ main = "src/worker.js"
 
 # Publish on https://hotel.<account-subdomain>.workers.dev
 workers_dev = true
+# Keep variables set in the Cloudflare dashboard when deploying from git
+keep_vars = true
 
 # Static site (./public) is served by Workers Static Assets; only /api/* runs the Worker first.
 [assets]
