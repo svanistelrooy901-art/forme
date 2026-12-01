@@ -21,7 +21,7 @@ One **Cloudflare Worker** (`src/worker.js`) with Workers Static Assets (`public/
     npm run db:migrate:remote        # D1 `darul-aman-hotel` already has 0001-0003 applied
     npx wrangler secret put ADMIN_PASSWORD
     npx wrangler secret put SESSION_SECRET
-    npm run deploy                   # -> https://darul-aman-garden-hotel.<your-subdomain>.workers.dev
+    npm run deploy                   # -> https://hotel.<your-subdomain>.workers.dev
 Or in the dashboard: Workers & Pages -> Create -> Import a repository (root directory `hotel`, deploy command `npx wrangler deploy`), then add the secrets under Settings -> Variables and Secrets.
 
 ## Payments (Billplz) and email (Brevo)
