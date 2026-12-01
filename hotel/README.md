@@ -49,3 +49,5 @@ Cancelling a paid booking does not refund automatically.
 
 ## Cloudflare resources
 D1 database `darul-aman-hotel` (id in `wrangler.toml`, APAC) has migrations 0001-0003 applied.
+
+_Deployed via Cloudflare Workers Builds from branch `ccr-af5c696e-8mz7wu`, root directory `/hotel`._
