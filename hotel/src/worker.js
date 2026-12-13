@@ -13,6 +13,8 @@ import * as adminBookingRef from './api/admin/bookings/ref.js';
 import * as adminRooms from './api/admin/rooms.js';
 import * as adminBlocks from './api/admin/blocks.js';
 import * as adminSettings from './api/admin/settings.js';
+import * as adminPush from './api/admin/push.js';
+import * as adminLatest from './api/admin/latest.js';
 import { json, fail } from './_lib/util.js';
 
 // path pattern -> module exporting onRequestGet / onRequestPost / ...
@@ -30,6 +32,8 @@ const ROUTES = [
   ['/api/admin/rooms', adminRooms],
   ['/api/admin/blocks', adminBlocks],
   ['/api/admin/settings', adminSettings],
+  ['/api/admin/push', adminPush],
+  ['/api/admin/latest', adminLatest],
 ];
 
 function match(pattern, pathname) {

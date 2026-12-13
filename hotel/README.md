@@ -47,7 +47,12 @@ Single staff account. Tabs: Reservations (confirm / mark paid / check-in / check
 Secrets: `ADMIN_USERNAME` (var, default `admin`), `ADMIN_PASSWORD`, `SESSION_SECRET`. Login is rate-limited (5 failures = 15 min lock) and uses an HttpOnly signed cookie (12 h).
 Cancelling a paid booking does not refund automatically.
 
+### Admin app (PWA) and push notifications
+`/admin/` is an installable app (manifest + service worker; "Install app" button, or Add to Home Screen on iPhone). Settings -> Notifications enables push on that device: staff get an alert for every new booking and payment.
+One-time setup: run `node scripts/gen-vapid.mjs` locally and store the output as the secret `VAPID_PRIVATE_KEY` (`npx wrangler secret put VAPID_PRIVATE_KEY`). Optional var `VAPID_SUBJECT` (`mailto:you@example.com`).
+Pushes carry no payload; the service worker fetches the latest event from the login-protected `/api/admin/latest`. iPhone/iPad needs iOS 16.4+ and the app added to the Home Screen first.
+
 ## Cloudflare resources
-D1 database `darul-aman-hotel` (id in `wrangler.toml`, APAC) has migrations 0001-0003 applied.
+D1 database `darul-aman-hotel` (id in `wrangler.toml`, APAC) has migrations 0001-0004 applied.
 
 _Deployed via Cloudflare Workers Builds from branch `ccr-af5c696e-8mz7wu`, root directory `/hotel`._

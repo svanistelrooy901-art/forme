@@ -8,3 +8,7 @@
   Cache-Control: public, max-age=3600
 /js/*
   Cache-Control: public, max-age=3600
+/admin/sw.js
+  Cache-Control: no-cache
+/admin/manifest.webmanifest
+  Cache-Control: no-cache

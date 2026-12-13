@@ -2,6 +2,7 @@ import { json, fail, validateStay, getSetting, newRef } from '../_lib/util.js';
 import { getAvailability } from '../_lib/availability.js';
 import { createBill } from '../_lib/billplz.js';
 import { sendBookingEmails, statusUrl } from '../_lib/bookings.js';
+import { notifyAdmins } from '../_lib/push.js';
 
 const clean = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
 
@@ -54,6 +55,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     .bind(ref, room.id, stay.checkIn, stay.checkOut, stay.nights, guests, name, phone, email, notes || null, room.total, token, holdExpires)
     .run();
 
+  waitUntil(notifyAdmins(env, { title: `New booking ${ref}`, body: `${name} · ${room.name} · ${stay.checkIn} → ${stay.checkOut} · RM ${room.total}`, ref }));
   const booking = { ref, status: 'pending', room: room.name, checkIn: stay.checkIn, checkOut: stay.checkOut, nights: stay.nights, guests, total: room.total, name };
 
   if (!payRequired) {

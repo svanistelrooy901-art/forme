@@ -1,5 +1,11 @@
 (function () {
   const $ = (id) => document.getElementById(id);
+  // --- PWA: service worker + install prompt ---
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }).catch(() => {});
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $('install').style.display = ''; });
+  $('install').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').style.display = 'none'; });
+  const urlB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
   const el = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined) e[k] = v; }
@@ -115,7 +121,36 @@
       field('Require online payment', pay, ' Untick for pay-at-hotel mode (staff confirm manually).'),
       field('Maximum nights per booking', nights),
       field('Unpaid booking hold (minutes)', hold, 'Rooms are released if payment is not completed in time.'),
-      el('button', { class: 'btn', onclick: wrap(async () => { await api('settings', 'PUT', { booking_open: open_.checked ? '1' : '0', payment_required: pay.checked ? '1' : '0', max_nights: nights.value, hold_minutes: hold.value }); flash('Settings saved'); }) }, 'Save settings')));
+      el('button', { class: 'btn', onclick: wrap(async () => { await api('settings', 'PUT', { booking_open: open_.checked ? '1' : '0', payment_required: pay.checked ? '1' : '0', max_nights: nights.value, hold_minutes: hold.value }); flash('Settings saved'); }) }, 'Save settings')),
+      await notifPanel());
+  }
+
+  async function notifPanel() {
+    const box = el('div', { class: 'panel', style: 'max-width:520px;margin-top:20px' });
+    async function draw() {
+      const info = await api('push');
+      const ios = /iphone|ipad/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      let state = 'unsupported', sub = null;
+      if ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) {
+        const reg = await navigator.serviceWorker.ready; sub = await reg.pushManager.getSubscription();
+        state = Notification.permission === 'denied' ? 'blocked' : sub ? 'on' : 'off';
+      }
+      const msg = { unsupported: ios && !standalone ? 'On iPhone/iPad: tap Share, then “Add to Home Screen”, open the app from the Home Screen, then come back here.' : 'This browser does not support push notifications.',
+        blocked: 'Notifications are blocked for this site. Allow them in your browser/phone settings.', on: 'Notifications are ON for this device.', off: 'Notifications are OFF for this device.' }[state];
+      const kids = [el('h3', {}, 'Notifications'), el('p', { class: 'lead', style: 'margin:0 0 12px' }, 'Get an alert on this device for every new booking and payment.'), el('p', {}, msg)];
+      if (!info.configured) kids.push(el('div', { class: 'msg err' }, 'Server push keys are not set up yet (VAPID_PRIVATE_KEY).'));
+      else if (state === 'off') kids.push(el('button', { class: 'btn', onclick: wrap(async () => {
+        if ((await Notification.requestPermission()) !== 'granted') return draw();
+        const reg = await navigator.serviceWorker.ready;
+        const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(info.publicKey) });
+        await api('push', 'POST', { action: 'subscribe', subscription: s.toJSON() }); flash('Notifications enabled'); draw();
+      }) }, 'Enable notifications'));
+      else if (state === 'on') kids.push(el('div', { class: 'acts' },
+        el('button', { class: 'btn', onclick: wrap(async () => { await api('push', 'POST', { action: 'test' }); flash('Test sent. It should appear in a few seconds.'); }) }, 'Send test'),
+        el('button', { class: 'btn ghost', style: 'color:var(--plum);border-color:var(--plum)', onclick: wrap(async () => { await api('push', 'POST', { action: 'unsubscribe', subscription: { endpoint: sub.endpoint } }); await sub.unsubscribe(); draw(); }) }, 'Turn off')));
+      box.replaceChildren(...kids);
+    }
+    await draw(); return box;
   }
 
   api('settings').then(start).catch(() => {});

@@ -1,4 +1,5 @@
 import { sendEmail, guestEmail, staffEmail } from './email.js';
+import { notifyAdmins } from './push.js';
 
 const SELECT = `SELECT b.*, r.name AS room FROM bookings b JOIN room_types r ON r.id = b.room_type_id`;
 
@@ -29,6 +30,10 @@ export async function markPaid(env, origin, billplzId, ctx) {
      WHERE billplz_id = ? AND payment_status != 'paid' AND status != 'cancelled'`
   ).bind(new Date().toISOString(), billplzId).run();
   const row = await env.DB.prepare(`${SELECT} WHERE b.billplz_id = ?`).bind(billplzId).first();
+  if (row && res.meta.changes) {
+    const n = notifyAdmins(env, { title: `Payment received ${row.ref}`, body: `${row.guest_name} · ${row.room} · RM ${row.total_myr}`, ref: row.ref });
+    ctx?.waitUntil ? ctx.waitUntil(n) : await n;
+  }
   if (row && (res.meta.changes || !row.email_sent_at)) {
     const p = sendBookingEmails(env, origin, row.ref);
     ctx?.waitUntil ? ctx.waitUntil(p) : await p;
